@@ -13,7 +13,7 @@ let productos = [
         categoria: 'FESTIN SALADO',
         precio: 1.00,
         descripcion: 'Deliciosa empanada crujiente y dorada rellena de queso derretido.',
-        imagen: './imagenes/empanadas-de-queso.webp'
+        imagen: './imagenes/Empanada-queso.webp'
 },
     { 
         id: 2, 
@@ -21,7 +21,7 @@ let productos = [
         categoria: 'FESTIN SALADO', 
         precio: 2.50, 
         descripcion: 'Delicioso bolón relleno de queso.',
-        imagen: './imagenes/bolon-de-queso.webp' 
+        imagen: './imagenes/bolon-4-quesos.webp' 
     },
    { 
         id: 3, 
@@ -29,7 +29,7 @@ let productos = [
         categoria: 'FESTIN SALADO', 
         precio: 2.50, 
         descripcion: 'Delicioso sandwich relleno de pollo asado y vegetales.',
-        imagen: './imagenes/sandwich-de-pollo.webp'
+        imagen: './imagenes/Sándwich-pollo.webp'
     },
     {
         id: 4,
@@ -53,7 +53,7 @@ let productos = [
         categoria: 'BEBIDAS y CAFÉS',
         precio: 2.50,
         descripcion: 'Delicioso capuchino hecho con café de alta calidad y leche espumosa.',
-        imagen: './imagenes/capuchino-classic.webp'
+        imagen: './imagenes/capuchino-clasico.webp'
     },
     {
         id: 7,
@@ -61,7 +61,7 @@ let productos = [
         categoria: 'POSTRES',
         precio: 1.50,
         descripcion: 'Deliciosa bebida hecha con fresas frescas y crema, perfecta para una merienda saludable.',
-        imagen: './imagenes/fresas-con-crema.webp'
+        imagen: './imagenes/fresas-crema.webp'
     },
     {
         id: 8,
@@ -69,7 +69,7 @@ let productos = [
         categoria: 'POSTRES',
         precio: 2.00,
         descripcion: 'Deliciosa porción de cake de chocolate, perfecta para satisfacer el antojo.',
-        imagen: './imagenes/tarta-de-chocolate.webp'
+        imagen: './imagenes/Porcion-cake-chocolate.webp'
     }
 
 ];
