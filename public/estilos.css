@@ -483,6 +483,56 @@ button:focus,
     color: #ffffff;
 }
 
+.admin-main {
+    width: 100%;
+    padding-bottom: 30px;
+}
+
+.admin-seccion {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.form-buscar,
+.form-admin {
+    width: 90%;
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.form-buscar input,
+.form-admin input,
+.form-admin select,
+.form-admin textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    border: none;
+    background-color: #ffffff;
+    font-family: inherit;
+}
+
+.form-admin textarea {
+    border-radius: 15px;
+    resize: vertical;
+}
+
+.acciones-admin {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.resultado-busqueda {
+    width: 90%;
+    max-width: 400px;
+    margin: 15px auto;
+    text-align: center;
+}
 
 
 @media screen and (max-width: 700px) {
@@ -600,6 +650,19 @@ button:focus,
 
     p {
         font-size: 1em;
+    }
+
+    .form-buscar,
+    .form-admin {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .form-buscar input,
+    .form-admin input,
+    .form-admin select,
+    .form-admin textarea {
+        max-width: 100%;
     }
 
 }

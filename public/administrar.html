@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Panel de administración de CampusBreak para registrar, buscar por ID y gestionar los productos del menú.">
+    <link rel="stylesheet" href="estilos.css">
+    <title>Administrar</title>
+</head>
+
+<body>
+    <nav>
+        <h2>CampusBreak</h2>
+        <div>
+            <a href="index.html">Inicio</a>
+            <a href="menu.html">Menú de Productos</a>
+            <a href="carrito.html">Carrito de Compras</a>
+            <a href="pedidos.html">Mis Pedidos</a>
+            <a href="administrar.html">Administrar</a>
+            <a href="inicioSesion.html">Iniciar Sesión</a>
+            <a href="registrarse.html">Registrarse</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Administrar Productos del Menú</h1>
+    </header>
+
+    <main class="admin-main">
+
+        <section class="admin-seccion">
+            <h3>Buscar Producto por ID</h3>
+            <form id="formBuscarProducto" class="form-buscar">
+                <label for="buscarId">Ingrese el ID del Producto:</label>
+                <input type="text" id="buscarId" name="buscarId" placeholder="Ej. 1" required>
+                <div class="acciones-admin">
+                    <button type="submit" id="btnBuscar">Buscar</button>
+                    <button type="button" id="btnLimpiarBusqueda">Limpiar</button>
+                </div>
+                <p id="warningsBuscar" class="warnings"></p>
+            </form>
+            <div id="resultadoBusqueda" class="resultado-busqueda"></div>
+        </section>
+
+        <section class="admin-seccion">
+            <h3>Registrar Nuevo Producto</h3>
+            <form id="formRegistrarProducto" class="form-admin">
+                <label for="prodId">ID del Producto:</label>
+                <input type="text" id="prodId" name="prodId" placeholder="Ej. 1" required>
+
+                <label for="prodNombre">Nombre del Producto:</label>
+                <input type="text" id="prodNombre" name="prodNombre" placeholder="Ej. Empanada de Queso" required>
+
+                <label for="prodCategoria">Categoría:</label>
+                <select id="prodCategoria" name="prodCategoria" required>
+                    <option value="">-- Seleccione --</option>
+                    <option value="Desayunos">Desayunos</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Bebidas">Bebidas</option>
+                    <option value="Postres">Postres</option>
+                </select>
+
+                <label for="prodPrecio">Precio ($):</label>
+                <input type="number" id="prodPrecio" name="prodPrecio" step="0.01" min="0" placeholder="0.00" required>
+
+                <label for="prodImagen">Ruta o URL de la Imagen:</label>
+                <input type="text" id="prodImagen" name="prodImagen" placeholder="./imagenes/producto.webp">
+
+                <label for="prodDescripcion">Descripción:</label>
+                <textarea id="prodDescripcion" name="prodDescripcion" rows="3"
+                    placeholder="Detalles o ingredientes del producto..."></textarea>
+
+                <div class="acciones-admin">
+                    <button type="submit" id="btnGuardarProducto">Guardar Producto</button>
+                    <button type="reset" id="btnLimpiarFormulario">Limpiar</button>
+                </div>
+                <p id="warningsRegistro" class="warnings"></p>
+            </form>
+        </section>
+
+        <section class="admin-seccion">
+            <h3>Gestión de Productos del Menú</h3>
+            <ul id="lista" class="contenedorproductos"></ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <section>
+            <h2>CampusBreak</h2>
+            <p>¡Aprovecha tu tiempo, disfruta tu descanso y deja que CampusBreak se encargue de tus pedidos!
+            </p>
+        </section>
+        <section>
+            <h2>Contactos</h2>
+            <p>Teléfono: 123-456-7890</p>
+            <p>Email: <a href="mailto:info@campusbreak.com">info@campusbreak.com</a></p>
+            <p>Instagram: @campusbreak</p>
+        </section>
+        <section>
+            <h2>Ubicación</h2>
+            <p>Av. de por allá, calle de por acá</p>
+        </section>
+    </footer>
+    <script src="codigo.js"></script>
+</body>
+
+</html>
