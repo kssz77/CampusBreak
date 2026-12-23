@@ -21,11 +21,7 @@ let productos = [
         categoria: 'FESTIN SALADO', 
         precio: 2.50, 
         descripcion: 'Delicioso bolón relleno de queso.',
-<<<<<<< HEAD
-        imagen: './imagenes/bolon-4-queso.webp' 
-=======
-        imagen: './imagenes/bolon-4-quesos.webp' 
->>>>>>> 1f2e9a603b382c207f0f104a36a78671508ee752
+        imagen: './imagenes/Bolon-queso.webp'
     },
    { 
         id: 3, 
@@ -57,11 +53,7 @@ let productos = [
         categoria: 'BEBIDAS y CAFÉS',
         precio: 2.50,
         descripcion: 'Delicioso capuchino hecho con café de alta calidad y leche espumosa.',
-<<<<<<< HEAD
-        imagen: './imagenes/capuchino-classico.webp'
-=======
         imagen: './imagenes/capuchino-clasico.webp'
->>>>>>> 1f2e9a603b382c207f0f104a36a78671508ee752
     },
     {
         id: 7,
