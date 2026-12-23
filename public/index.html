@@ -7,6 +7,7 @@
         <meta name="description"
                 content="Pide con anticipación en CampusBreak, explora el menú de la cafetería universitaria y recoge tus productos sin hacer largas filas.">
         <link rel="stylesheet" href="estilos.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <title>Inicio</title>
 </head>
 
@@ -62,10 +63,17 @@
                                 <article>
                                         <h4>Pasos a seguir:</h4>
                                         <ol>
-                                                <li><p>Registrate o Inicia Sesión en nuestra página.</p></li>
-                                                <li><p>Explora el menú y elige tus productos favoritos.</p></li>
-                                                <li><p>Realiza tu pedido con anticipación y completa tu compra de manera
-                                                sencilla.</p></li>
+                                                <li>
+                                                        <p>Registrate o Inicia Sesión en nuestra página.</p>
+                                                </li>
+                                                <li>
+                                                        <p>Explora el menú y elige tus productos favoritos.</p>
+                                                </li>
+                                                <li>
+                                                        <p>Realiza tu pedido con anticipación y completa tu compra de
+                                                                manera
+                                                                sencilla.</p>
+                                                </li>
                                         </ol>
                                 </article>
                         </div>
@@ -115,7 +123,8 @@
                 </section>
                 <section>
                         <h2>Ubicación</h2>
-                        <p>Av. de por allá, calle de por acá</p>
+                        <p>Av. José María Urbina y Che Guevara</p>
+                        <div id="mapa-campusbreak"></div>
                 </section>
         </footer>
 </body>

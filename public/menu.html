@@ -7,6 +7,7 @@
         <meta name="description"
                 content="Descubre el menú de CampusBreak: empanadas, sándwiches, bebidas, café y postres para pedir y disfrutar durante tu descanso universitario.">
         <link rel="stylesheet" href="estilos.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <title>Menú de Productos</title>
 </head>
 
@@ -41,7 +42,8 @@
                         <h2>FESTIN SALADO</h2>
                         <div class="contenedorproductos">
                                 <article class="producto">
-                                        <img src="./imagenes/Empanada-queso.webp" alt="Empanada dorada rellena de queso">
+                                        <img src="./imagenes/Empanada-queso.webp"
+                                                alt="Empanada dorada rellena de queso">
                                         <h3>Empanada de Queso</h3>
                                         <p>Deliciosa empanada crujiente y dorada rellena de queso derretido.</p>
                                         <p>Precio: $1.00</p>
@@ -54,7 +56,8 @@
                                 </article>
 
                                 <article class="producto">
-                                        <img src="./imagenes/Empanada-carne.webp" alt="Empanada dorada rellena de carne sazonada">
+                                        <img src="./imagenes/Empanada-carne.webp"
+                                                alt="Empanada dorada rellena de carne sazonada">
                                         <h3>Empanada de Carne</h3>
                                         <p>Deliciosa empanada crujiente y dorada rellena de carne sazonada.</p>
                                         <p>Precio: $1.50</p>
@@ -93,7 +96,8 @@
                                 </article>
 
                                 <article class="producto">
-                                        <img src="./imagenes/Sándwich-pollo.webp" alt="Sándwich de pollo asado con vegetales">
+                                        <img src="./imagenes/Sándwich-pollo.webp"
+                                                alt="Sándwich de pollo asado con vegetales">
                                         <h3>Sándwich de Pollo</h3>
                                         <p>Delicioso sándwich relleno de pollo asado y vegetales.</p>
                                         <p>Precio: $2.50</p>
@@ -125,7 +129,8 @@
                                 </article>
 
                                 <article class="producto">
-                                        <img src="./imagenes/batidos-frutas.webp" alt="Batido preparado con frutas frescas">
+                                        <img src="./imagenes/batidos-frutas.webp"
+                                                alt="Batido preparado con frutas frescas">
                                         <h3>Batidos de Frutas</h3>
                                         <p>Deliciosos batidos hechos con frutas frescas, ideales para una merienda
                                                 saludable.</p>
@@ -151,7 +156,8 @@
                                 </article>
 
                                 <article class="producto">
-                                        <img src="./imagenes/capuchino-clasico.webp" alt="Capuchino clásico con leche espumosa">
+                                        <img src="./imagenes/capuchino-clasico.webp"
+                                                alt="Capuchino clásico con leche espumosa">
                                         <h3>Capuchino Clásico</h3>
                                         <p>Delicioso capuchino hecho con café de alta calidad y leche espumosa.</p>
                                         <p>Precio: $2.50</p>
@@ -226,7 +232,8 @@
                 </section>
                 <section>
                         <h2>Ubicación</h2>
-                        <p>Av. de por allá, calle de por acá</p>
+                        <p>Av. José María Urbina y Che Guevara</p>
+                        <div id="mapa-campusbreak"></div>
                 </section>
         </footer>
         <script src="codigo.js"></script>
