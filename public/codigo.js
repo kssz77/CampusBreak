@@ -307,3 +307,209 @@ if (pedido1 && pedido2 && pedido3 && detalles) {
     });
 
 }
+//codigo para administrador
+const seccionAdmin = document.querySelector(".admin-main");
+if(seccionAdmin){
+//busqueda id
+const formularioBuscarProducto = document.getElementById("formBuscarProducto");
+const inputBuscarProductoId = document.getElementById("buscarId");
+const btnLimpiarBusquedaProducto = document.getElementById("btnLimpiarBusqueda");
+const resultadoBusquedaProducto = document.getElementById("resultadoBusqueda");
+const warningsBuscarProducto = document.getElementById("warningsBuscar");
+
+//registrar y editar
+const formularioProducto = document.getElementById("formRegistrarProducto");
+const btnGuardarProducto = document.getElementById("btnGuardarProducto");
+const warningsFormularioProducto = document.getElementById("warningsRegistro");
+
+//productos todos
+const listaProductosMenu = document.getElementById("lista");
+
+// Variable para saber si estamos editando
+let productoEditandoId = null;
+
+//buscar producto por ID
+formularioBuscarProducto.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = inputBuscarProductoId.value.trim();
+    resultadoBusquedaProducto.innerHTML = "";
+    warningsBuscarProducto.textContent = "";
+        const respuesta = await fetch(`/api/productos/${id}`);
+        const producto = await respuesta.json();
+        //mensaje de error
+        if (!respuesta.ok) {
+            warningsBuscarProducto.textContent = producto.message;
+            return;
+        }
+
+        const articuloProducto = document.createElement("article");
+        articuloProducto.classList.add("producto");
+        articuloProducto.innerHTML = `
+            <img src="${producto.imagen}" alt="${producto.nombre}">
+            <h3>${producto.nombre}</h3>
+            <p>Categoría: ${producto.categoria}</p>
+            <p>${producto.descripcion}</p>
+            <p>Precio: $${Number(producto.precio).toFixed(2)}</p>
+            <div class="acciones-admin">
+                <button type="button" class="btnEditarProducto">
+                    Editar
+                </button>
+                <button type="button" class="btnEliminarProducto">
+                    Eliminar
+                </button>
+            </div>
+        `;
+        //editar
+        articuloProducto
+            .querySelector(".btnEditarProducto")
+            .addEventListener("click", () => {
+                cargarProductoEnFormulario(producto);
+            });
+        //elimianr
+        articuloProducto
+            .querySelector(".btnEliminarProducto")
+            .addEventListener("click", () => {
+                eliminarProductoPorId(producto.id);
+            });
+
+            resultadoBusquedaProducto.appendChild(articuloProducto);
+});
+
+//limpiar datos de busqueda
+btnLimpiarBusquedaProducto.addEventListener("click", () => {
+    inputBuscarProductoId.value = "";
+    resultadoBusquedaProducto.innerHTML = "";
+    warningsBuscarProducto.textContent = "";
+});
+
+//funcion del boton editar
+function cargarProductoEnFormulario(producto) {
+    productoEditandoId = producto.id;
+    document.getElementById("prodId").value = producto.id;
+    document.getElementById("prodNombre").value = producto.nombre;
+    document.getElementById("prodCategoria").value = producto.categoria;
+    document.getElementById("prodPrecio").value = producto.precio;
+    document.getElementById("prodImagen").value = producto.imagen;
+    document.getElementById("prodDescripcion").value = producto.descripcion;
+    btnGuardarProducto.textContent = "Actualizar Producto";
+}
+
+//funcion del boton eliminar
+async function eliminarProductoPorId(id) {
+    const respuesta = await fetch(`/api/productos/${id}`, {
+        method: "DELETE"
+    });
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok) {
+        warningsBuscarProducto.textContent = resultado.message;
+        return;
+    }
+    alert("Producto eliminado correctamente.");
+    resultadoBusquedaProducto.innerHTML = "";
+    inputBuscarProductoId.value = "";
+    cargarProductosMenu();
+}
+
+//registrar o editar producto
+formularioProducto.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    warningsFormularioProducto.textContent = "";
+
+    const datosProducto = {
+        nombre: document.getElementById("prodNombre").value,
+        categoria: document.getElementById("prodCategoria").value,
+        precio: Number(document.getElementById("prodPrecio").value),
+        imagen: document.getElementById("prodImagen").value,
+        descripcion: document.getElementById("prodDescripcion").value
+    };
+
+    let respuesta;
+    //para actualizar si es true o para registrar el nuevo producto si es false
+    if (productoEditandoId !== null) {
+        respuesta = await fetch(`/api/productos/${productoEditandoId}`, {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(datosProducto)
+        });
+    } else {
+        respuesta = await fetch("/api/productos", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(datosProducto)
+        });
+    }
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok) {
+        warningsFormularioProducto.textContent = resultado.message;
+        return;
+    }
+    alert(
+        productoEditandoId !== null
+            ? "Producto actualizado correctamente."
+            : "Producto registrado correctamente."
+    );
+
+    formularioProducto.reset();
+    cargarProductosMenu();
+    resultadoBusquedaProducto.innerHTML = "";
+});
+
+//limpiar la seccion de editar o registrar producto
+formularioProducto.addEventListener("reset", () => {
+    productoEditandoId = null;
+    btnGuardarProducto.textContent = "Guardar Producto";
+    warningsFormularioProducto.textContent = "";
+});
+
+//mostrar toda la lista de productos
+async function cargarProductosMenu() {
+    listaProductosMenu.innerHTML = "";
+    const respuesta = await fetch("/api/productos");
+    const productos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        listaProductosMenu.innerHTML = "<li>Error al cargar productos.</li>";
+        return;
+    }
+
+    productos.forEach(producto => {
+        const elementoProducto = document.createElement("li");
+        elementoProducto.classList.add("producto");
+        elementoProducto.innerHTML = `
+                <img src="${producto.imagen}" alt="${producto.nombre}">
+                <h3>${producto.nombre}</h3>
+                <p>Categoría: ${producto.categoria}</p>
+                <p>${producto.descripcion}</p>
+                <p>Precio: $${Number(producto.precio).toFixed(2)}</p>
+            <div class="acciones-admin">
+                <button type="button" class="btnEditarProducto">
+                    Editar
+                </button>
+                <button type="button" class="btnEliminarProducto">
+                    Eliminar
+                </button>
+            </div>
+        `;
+        // editar
+        elementoProducto
+            .querySelector(".btnEditarProducto")
+            .addEventListener("click", () => {
+                cargarProductoEnFormulario(producto);
+            });
+        //eliminar
+        elementoProducto
+            .querySelector(".btnEliminarProducto")
+            .addEventListener("click", () => {
+                eliminarProductoPorId(producto.id);
+            });
+
+        listaProductosMenu.appendChild(elementoProducto);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    cargarProductosMenu();
+});
+}

@@ -534,6 +534,16 @@ button:focus,
     text-align: center;
 }
 
+#lista {
+    list-style: none;
+}
+
+#mapa-campusbreak {
+    width: 100%;
+    height: 250px;
+    border-radius: 10px;
+    margin-top: 10px;
+} 
 
 @media screen and (max-width: 700px) {
     html{

@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description"
                 content="Inicia sesión en CampusBreak para explorar el menú de la cafetería universitaria, gestionar tus pedidos y organizar tu descanso.">
         <link rel="stylesheet" href="estilos.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <title>Inicio de Sesión</title>
 </head>
+
 <body>
         <nav>
                 <h2>CampusBreak</h2>
@@ -24,7 +27,7 @@
         <header>
                 <h1>Inicio de Sesión</h1>
         </header>
-        <main> 
+        <main>
                 <form name="inicioSesion" id="inicioSesion">
                         <label for="usuario">Ingrese su Usuario:</label>
                         <input type="text" id="usuario" name="usuario" required>
@@ -32,7 +35,7 @@
                         <input type="password" id="contrasena" name="contrasena">
                         <button type="submit" id="submit">Iniciar Sesión</button>
                         <p id="warnings" class="warnings"></p>
-                        
+
                 </form>
         </main>
         <footer>
@@ -43,15 +46,19 @@
                 </section>
                 <section>
                         <h2>Contactos</h2>
-                        <p>Teléfono: 123-456-7890</p>
+                        <p>Teléfono:  0995618786</p>
                         <p>Email: <a href="mailto:info@campusbreak.com">info@campusbreak.com</a></p>
                         <p>Instagram: @campusbreak</p>
                 </section>
                 <section>
                         <h2>Ubicación</h2>
-                        <p>Av. de por allá, calle de por acá</p>
+                        <p>Av. José María Urbina y Che Guevara</p>
+                        <div id="mapa-campusbreak"></div>
                 </section>
         </footer>
         <script src="codigo.js"></script>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="mapa.js"></script>
 </body>
+
 </html>

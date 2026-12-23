@@ -7,6 +7,7 @@
     <meta name="description"
         content="Panel de administración de CampusBreak para registrar, buscar por ID y gestionar los productos del menú.">
     <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <title>Administrar</title>
 </head>
 
@@ -48,7 +49,7 @@
             <h3>Registrar Nuevo Producto</h3>
             <form id="formRegistrarProducto" class="form-admin">
                 <label for="prodId">ID del Producto:</label>
-                <input type="text" id="prodId" name="prodId" placeholder="Ej. 1" required>
+                <input type="text" id="prodId" name="prodId" placeholder="Se genera automaticamente" readonly>
 
                 <label for="prodNombre">Nombre del Producto:</label>
                 <input type="text" id="prodNombre" name="prodNombre" placeholder="Ej. Empanada de Queso" required>
@@ -65,7 +66,7 @@
                 <label for="prodPrecio">Precio ($):</label>
                 <input type="number" id="prodPrecio" name="prodPrecio" step="0.01" min="0" placeholder="0.00" required>
 
-                <label for="prodImagen">Ruta o URL de la Imagen:</label>
+                <label for="prodImagen">Ruta de la Imagen:</label>
                 <input type="text" id="prodImagen" name="prodImagen" placeholder="./imagenes/producto.webp">
 
                 <label for="prodDescripcion">Descripción:</label>
@@ -95,16 +96,19 @@
         </section>
         <section>
             <h2>Contactos</h2>
-            <p>Teléfono: 123-456-7890</p>
+            <p>Teléfono: 0995618786</p>
             <p>Email: <a href="mailto:info@campusbreak.com">info@campusbreak.com</a></p>
             <p>Instagram: @campusbreak</p>
         </section>
         <section>
             <h2>Ubicación</h2>
-            <p>Av. de por allá, calle de por acá</p>
+            <p>Av. José María Urbina y Che Guevara</p>
+            <div id="mapa-campusbreak"></div>
         </section>
     </footer>
     <script src="codigo.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="mapa.js"></script>
 </body>
 
 </html>
