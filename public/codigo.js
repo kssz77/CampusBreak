@@ -138,14 +138,14 @@ let metodoPago = document.getElementById("metodoPago");
 let warnings = document.getElementById("warnings");
 
 
-if(formCarrito){
+if (formCarrito) {
     document.addEventListener("DOMContentLoaded", mostrarCarrito)
 
     metodoPago.addEventListener("change", function () {
 
-    if (metodoPago.value === "tarjeta") {
+        if (metodoPago.value === "tarjeta") {
 
-        warnings.innerHTML = `
+            warnings.innerHTML = `
             <label for="numeroTarjeta">Ingrese su Número de Tarjeta:</label>
             <input type="text" id="numeroTarjeta"
                 placeholder="Ingrese su Número de Tarjeta"
@@ -163,65 +163,65 @@ if(formCarrito){
                 maxlength="3" required>
         `;
 
-    } else if (metodoPago.value === "efectivo") {
+        } else if (metodoPago.value === "efectivo") {
 
-        warnings.innerHTML = `
+            warnings.innerHTML = `
             <p>Por favor, acérquese a caja para realizar
             el pago en efectivo.</p>
         `;
 
-    } else {
+        } else {
 
-        warnings.innerHTML = "";
+            warnings.innerHTML = "";
 
-    }
+        }
 
-});
+    });
 
-formCarrito.addEventListener("submit", function (e) {
+    formCarrito.addEventListener("submit", function (e) {
 
-    e.preventDefault();
+        e.preventDefault();
 
-    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+        let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
-    if (carrito.length === 0) {
-        warnings.innerHTML = "El carrito está vacío. Agregue productos antes de comprar.";
-        return;
-    }
-
-    if (metodoPago.value === "") {
-        warnings.innerHTML = "Por favor, seleccione un método de pago.";
-        return;
-    }
-
-    if (metodoPago.value === "efectivo") {
-
-        warnings.innerHTML = "¡Pedido realizado con éxito! Acérquese a caja para realizar el pago.";
-
-    } else if (metodoPago.value === "tarjeta") {
-
-        let tarjeta = document.getElementById("numeroTarjeta").value.trim();
-        let fecha = document.getElementById("fechaExpiracion").value.trim();
-        let codigo = document.getElementById("codigoSeguridad").value.trim();
-
-        if (tarjeta.length !== 16 || isNaN(tarjeta)) {
-            warnings.innerHTML = "El número de tarjeta debe contener exactamente 16 dígitos.";
+        if (carrito.length === 0) {
+            warnings.innerHTML = "El carrito está vacío. Agregue productos antes de comprar.";
             return;
         }
 
-        if (fecha === "" || codigo.length !== 3 || isNaN(codigo)) {
-            warnings.innerHTML = "Ingrese la fecha de expiración y un código de seguridad válido (3 dígitos).";
+        if (metodoPago.value === "") {
+            warnings.innerHTML = "Por favor, seleccione un método de pago.";
             return;
         }
 
-        warnings.innerHTML = "¡Pago realizado con éxito! Gracias por su compra.";
+        if (metodoPago.value === "efectivo") {
 
-    }
+            warnings.innerHTML = "¡Pedido realizado con éxito! Acérquese a caja para realizar el pago.";
 
-    localStorage.removeItem("carrito");
-    mostrarCarrito();
+        } else if (metodoPago.value === "tarjeta") {
 
-});
+            let tarjeta = document.getElementById("numeroTarjeta").value.trim();
+            let fecha = document.getElementById("fechaExpiracion").value.trim();
+            let codigo = document.getElementById("codigoSeguridad").value.trim();
+
+            if (tarjeta.length !== 16 || isNaN(tarjeta)) {
+                warnings.innerHTML = "El número de tarjeta debe contener exactamente 16 dígitos.";
+                return;
+            }
+
+            if (fecha === "" || codigo.length !== 3 || isNaN(codigo)) {
+                warnings.innerHTML = "Ingrese la fecha de expiración y un código de seguridad válido (3 dígitos).";
+                return;
+            }
+
+            warnings.innerHTML = "¡Pago realizado con éxito! Gracias por su compra.";
+
+        }
+
+        localStorage.removeItem("carrito");
+        mostrarCarrito();
+
+    });
 }
 
 
@@ -309,42 +309,43 @@ if (pedido1 && pedido2 && pedido3 && detalles) {
 }
 //codigo para administrador
 const seccionAdmin = document.querySelector(".admin-main");
-if(seccionAdmin){
-//busqueda id
-const formularioBuscarProducto = document.getElementById("formBuscarProducto");
-const inputBuscarProductoId = document.getElementById("buscarId");
-const btnLimpiarBusquedaProducto = document.getElementById("btnLimpiarBusqueda");
-const resultadoBusquedaProducto = document.getElementById("resultadoBusqueda");
-const warningsBuscarProducto = document.getElementById("warningsBuscar");
+if (seccionAdmin) {
+    //busqueda id
+    const formularioBuscarProducto = document.getElementById("formBuscarProducto");
+    const inputBuscarProductoId = document.getElementById("buscarId");
+    const btnLimpiarBusquedaProducto = document.getElementById("btnLimpiarBusqueda");
+    const resultadoBusquedaProducto = document.getElementById("resultadoBusqueda");
+    const warningsBuscarProducto = document.getElementById("warningsBuscar");
 
-//registrar y editar
-const formularioProducto = document.getElementById("formRegistrarProducto");
-const btnGuardarProducto = document.getElementById("btnGuardarProducto");
-const warningsFormularioProducto = document.getElementById("warningsRegistro");
+    //registrar y editar
+    const formularioProducto = document.getElementById("formRegistrarProducto");
+    const btnGuardarProducto = document.getElementById("btnGuardarProducto");
+    const warningsFormularioProducto = document.getElementById("warningsRegistro");
 
-//productos todos
-const listaProductosMenu = document.getElementById("lista");
+    //productos todos
+    const listaProductosMenu = document.getElementById("lista");
 
-// Variable para saber si estamos editando
-let productoEditandoId = null;
+    // Variable para saber si estamos editando
+    let productoEditandoId = null;
 
-//buscar producto por ID
-formularioBuscarProducto.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const id = inputBuscarProductoId.value.trim();
-    resultadoBusquedaProducto.innerHTML = "";
-    warningsBuscarProducto.textContent = "";
-        const respuesta = await fetch(`/api/productos/${id}`);
-        const producto = await respuesta.json();
-        //mensaje de error
-        if (!respuesta.ok) {
-            warningsBuscarProducto.textContent = producto.message;
-            return;
-        }
+    //buscar producto por ID
+    formularioBuscarProducto.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = inputBuscarProductoId.value.trim();
+        resultadoBusquedaProducto.innerHTML = "";
+        warningsBuscarProducto.textContent = "";
+        try {
+            const respuesta = await fetch(`/api/productos/${id}`);
+            const producto = await respuesta.json();
+            //mensaje de error
+            if (!respuesta.ok) {
+                warningsBuscarProducto.textContent = producto.message;
+                return;
+            }
 
-        const articuloProducto = document.createElement("article");
-        articuloProducto.classList.add("producto");
-        articuloProducto.innerHTML = `
+            const articuloProducto = document.createElement("article");
+            articuloProducto.classList.add("producto");
+            articuloProducto.innerHTML = `
             <img src="${producto.imagen}" alt="${producto.nombre}">
             <h3>${producto.nombre}</h3>
             <p>Categoría: ${producto.categoria}</p>
@@ -359,125 +360,141 @@ formularioBuscarProducto.addEventListener("submit", async (e) => {
                 </button>
             </div>
         `;
-        //editar
-        articuloProducto
-            .querySelector(".btnEditarProducto")
-            .addEventListener("click", () => {
-                cargarProductoEnFormulario(producto);
-            });
-        //elimianr
-        articuloProducto
-            .querySelector(".btnEliminarProducto")
-            .addEventListener("click", () => {
-                eliminarProductoPorId(producto.id);
-            });
+            //editar
+            articuloProducto
+                .querySelector(".btnEditarProducto")
+                .addEventListener("click", () => {
+                    cargarProductoEnFormulario(producto);
+                });
+            //elimianr
+            articuloProducto
+                .querySelector(".btnEliminarProducto")
+                .addEventListener("click", () => {
+                    eliminarProductoPorId(producto.id);
+                });
 
             resultadoBusquedaProducto.appendChild(articuloProducto);
-});
-
-//limpiar datos de busqueda
-btnLimpiarBusquedaProducto.addEventListener("click", () => {
-    inputBuscarProductoId.value = "";
-    resultadoBusquedaProducto.innerHTML = "";
-    warningsBuscarProducto.textContent = "";
-});
-
-//funcion del boton editar
-function cargarProductoEnFormulario(producto) {
-    productoEditandoId = producto.id;
-    document.getElementById("prodId").value = producto.id;
-    document.getElementById("prodNombre").value = producto.nombre;
-    document.getElementById("prodCategoria").value = producto.categoria;
-    document.getElementById("prodPrecio").value = producto.precio;
-    document.getElementById("prodImagen").value = producto.imagen;
-    document.getElementById("prodDescripcion").value = producto.descripcion;
-    btnGuardarProducto.textContent = "Actualizar Producto";
-}
-
-//funcion del boton eliminar
-async function eliminarProductoPorId(id) {
-    const respuesta = await fetch(`/api/productos/${id}`, {
-        method: "DELETE"
+        } catch (error) {
+            const mensaje = "Error de conexión: el servidor no responde.";
+            warningsBuscarProducto.textContent = mensaje;
+            alert(mensaje);
+        }
     });
-    const resultado = await respuesta.json();
 
-    if (!respuesta.ok) {
-        warningsBuscarProducto.textContent = resultado.message;
-        return;
-    }
-    alert("Producto eliminado correctamente.");
-    resultadoBusquedaProducto.innerHTML = "";
-    inputBuscarProductoId.value = "";
-    cargarProductosMenu();
-}
+    //limpiar datos de busqueda
+    btnLimpiarBusquedaProducto.addEventListener("click", () => {
+        inputBuscarProductoId.value = "";
+        resultadoBusquedaProducto.innerHTML = "";
+        warningsBuscarProducto.textContent = "";
+    });
 
-//registrar o editar producto
-formularioProducto.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    warningsFormularioProducto.textContent = "";
-
-    const datosProducto = {
-        nombre: document.getElementById("prodNombre").value,
-        categoria: document.getElementById("prodCategoria").value,
-        precio: Number(document.getElementById("prodPrecio").value),
-        imagen: document.getElementById("prodImagen").value,
-        descripcion: document.getElementById("prodDescripcion").value
-    };
-
-    let respuesta;
-    //para actualizar si es true o para registrar el nuevo producto si es false
-    if (productoEditandoId !== null) {
-        respuesta = await fetch(`/api/productos/${productoEditandoId}`, {
-            method: "PUT",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(datosProducto)
-        });
-    } else {
-        respuesta = await fetch("/api/productos", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(datosProducto)
-        });
-    }
-    const resultado = await respuesta.json();
-
-    if (!respuesta.ok) {
-        warningsFormularioProducto.textContent = resultado.message;
-        return;
-    }
-    alert(
-        productoEditandoId !== null
-            ? "Producto actualizado correctamente."
-            : "Producto registrado correctamente."
-    );
-
-    formularioProducto.reset();
-    cargarProductosMenu();
-    resultadoBusquedaProducto.innerHTML = "";
-});
-
-//limpiar la seccion de editar o registrar producto
-formularioProducto.addEventListener("reset", () => {
-    productoEditandoId = null;
-    btnGuardarProducto.textContent = "Guardar Producto";
-    warningsFormularioProducto.textContent = "";
-});
-
-//mostrar toda la lista de productos
-async function cargarProductosMenu() {
-    listaProductosMenu.innerHTML = "";
-    const respuesta = await fetch("/api/productos");
-    const productos = await respuesta.json();
-
-    if (!respuesta.ok) {
-        listaProductosMenu.innerHTML = "<li>Error al cargar productos.</li>";
-        return;
+    //funcion del boton editar
+    function cargarProductoEnFormulario(producto) {
+        productoEditandoId = producto.id;
+        document.getElementById("prodId").value = producto.id;
+        document.getElementById("prodNombre").value = producto.nombre;
+        document.getElementById("prodCategoria").value = producto.categoria;
+        document.getElementById("prodPrecio").value = producto.precio;
+        document.getElementById("prodImagen").value = producto.imagen;
+        document.getElementById("prodDescripcion").value = producto.descripcion;
+        btnGuardarProducto.textContent = "Actualizar Producto";
     }
 
-    productos.forEach(producto => {
-        const elementoProducto = document.createElement("li");
-        elementoProducto.classList.add("producto");
-        elementoProducto.innerHTML = `
+    //funcion del boton eliminar
+    async function eliminarProductoPorId(id) {
+        try {
+            const respuesta = await fetch(`/api/productos/${id}`, {
+                method: "DELETE"
+            });
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                warningsBuscarProducto.textContent = resultado.message;
+                return;
+            }
+            alert("Producto eliminado correctamente.");
+            resultadoBusquedaProducto.innerHTML = "";
+            inputBuscarProductoId.value = "";
+            cargarProductosMenu();
+        } catch (error) {
+            alert("Error de conexión: no se pudo comunicar con el servidor.");
+        }
+    }
+
+    //registrar o editar producto
+    formularioProducto.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        warningsFormularioProducto.textContent = "";
+
+        const datosProducto = {
+            nombre: document.getElementById("prodNombre").value,
+            categoria: document.getElementById("prodCategoria").value,
+            precio: Number(document.getElementById("prodPrecio").value),
+            imagen: document.getElementById("prodImagen").value,
+            descripcion: document.getElementById("prodDescripcion").value
+        };
+
+        try {
+            let respuesta;
+            //para actualizar si es true o para registrar el nuevo producto si es false
+            if (productoEditandoId !== null) {
+                respuesta = await fetch(`/api/productos/${productoEditandoId}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(datosProducto)
+                });
+            } else {
+                respuesta = await fetch("/api/productos", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(datosProducto)
+                });
+            }
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                warningsFormularioProducto.textContent = resultado.message;
+                return;
+            }
+            alert(
+                productoEditandoId !== null
+                    ? "Producto actualizado correctamente."
+                    : "Producto registrado correctamente."
+            );
+
+            formularioProducto.reset();
+            cargarProductosMenu();
+            resultadoBusquedaProducto.innerHTML = "";
+        } catch (error) {
+            const mensaje = "Error de conexión: no se pudo comunicar con el servidor.";
+            warningsFormularioProducto.textContent = mensaje;
+            alert(mensaje);
+        }
+    });
+
+    //limpiar la seccion de editar o registrar producto
+    formularioProducto.addEventListener("reset", () => {
+        productoEditandoId = null;
+        btnGuardarProducto.textContent = "Guardar Producto";
+        warningsFormularioProducto.textContent = "";
+    });
+
+    //mostrar toda la lista de productos
+    async function cargarProductosMenu() {
+        listaProductosMenu.innerHTML = "";
+        try {
+            const respuesta = await fetch("/api/productos");
+            const productos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                listaProductosMenu.innerHTML = "<li>Error al cargar productos.</li>";
+                return;
+            }
+
+            productos.forEach(producto => {
+                const elementoProducto = document.createElement("li");
+                elementoProducto.classList.add("producto");
+                elementoProducto.innerHTML = `
                 <img src="${producto.imagen}" alt="${producto.nombre}">
                 <h3>${producto.nombre}</h3>
                 <p>Categoría: ${producto.categoria}</p>
@@ -492,24 +509,29 @@ async function cargarProductosMenu() {
                 </button>
             </div>
         `;
-        // editar
-        elementoProducto
-            .querySelector(".btnEditarProducto")
-            .addEventListener("click", () => {
-                cargarProductoEnFormulario(producto);
-            });
-        //eliminar
-        elementoProducto
-            .querySelector(".btnEliminarProducto")
-            .addEventListener("click", () => {
-                eliminarProductoPorId(producto.id);
-            });
+                // editar
+                elementoProducto
+                    .querySelector(".btnEditarProducto")
+                    .addEventListener("click", () => {
+                        cargarProductoEnFormulario(producto);
+                    });
+                //eliminar
+                elementoProducto
+                    .querySelector(".btnEliminarProducto")
+                    .addEventListener("click", () => {
+                        eliminarProductoPorId(producto.id);
+                    });
 
-        listaProductosMenu.appendChild(elementoProducto);
+                listaProductosMenu.appendChild(elementoProducto);
+            });
+        } catch (error) {
+            const mensaje = "Error de conexión: el servidor no responde.";
+            listaProductosMenu.innerHTML = `<li>${mensaje}</li>`;
+            alert(mensaje);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        cargarProductosMenu();
     });
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    cargarProductosMenu();
-});
 }
